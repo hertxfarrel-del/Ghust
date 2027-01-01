@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070912" />
+  <meta name="description" content="Elemental Realm: RPG 3D de elementos. Crea tu héroe, explora el Bosque Eutanio, fusiona 300 elementos y desafía a 25 jefes únicos." />
+  <title>ELEMENTAL REALM</title>
+  <link rel="preload" href="./assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='38%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23ffe6a8'/%3E%3Cstop offset='.55' stop-color='%23ff9d3d'/%3E%3Cstop offset='1' stop-color='%235a2a8a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070912'/%3E%3Ccircle cx='32' cy='32' r='20' fill='url(%23g)'/%3E%3Cpath d='M32 16l4.5 11.5L48 32l-11.5 4.5L32 48l-4.5-11.5L16 32l11.5-4.5z' fill='%23fff6da'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="gl" aria-label="Escena 3D de Elemental Realm"></canvas>
+    <div id="grade" aria-hidden="true"></div>
+    <div id="fx-layer" aria-hidden="true"></div>
+    <div id="ui"></div>
+    <div id="modal-root"></div>
+    <div id="joystick" hidden aria-hidden="true">
+      <div class="joy-base" id="joy-base">
+        <span class="joy-arrows">&#9650;&#9660;&#9664;&#9654;</span>
+        <div class="joy-stick" id="joy-stick"></div>
+      </div>
+    </div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="boot">
+      <div class="boot-mark">ELEMENTAL <b>REALM</b></div>
+      <div class="boot-sub">Invocando los elementos…</div>
+    </div>
+  </div>
+  <noscript><p class="noscript">ELEMENTAL REALM necesita JavaScript para funcionar.</p></noscript>
+  <script type="module">
+    import('./src/main.js').then(() => {
+      const b = document.getElementById('boot');
+      if (b) { b.classList.add('done'); setTimeout(() => b.remove(), 600); }
+      window.__ER_BOOTED__ = true;
+    }).catch((err) => {
+      console.error(err);
+      const b = document.getElementById('boot');
+      if (b) b.innerHTML = '<div class="boot-mark">Error al cargar</div><div class="boot-sub">' + String(err && err.message || err) + '</div>';
+    });
+  </script>
+</body>
+</html>
